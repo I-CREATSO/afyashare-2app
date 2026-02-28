@@ -28,6 +28,7 @@ export interface MedicinesFilter {
   expiry: 'all' | 'month1' | 'month3' | 'month6' | 'not_expiring';
   verifiedOnly: boolean;
   sortBy: 'recent' | 'expiry_soon' | 'quantity';
+  type: 'donor' | 'pharmacy' | 'need';
 }
 
 export const DEFAULT_MEDICINES_FILTER: MedicinesFilter = {
@@ -37,6 +38,7 @@ export const DEFAULT_MEDICINES_FILTER: MedicinesFilter = {
   expiry: 'all',
   verifiedOnly: false,
   sortBy: 'recent',
+  type: 'donor',
 };
 
 const addMonths = (n: number): Date => {
@@ -63,9 +65,9 @@ export const buildMedicinesQuery = (
       query,
       filters.wilaya !== 'all' ? filters.wilaya : undefined,
       100
-    ).map(r => r.item as Medicine).filter(m => m.type === 'donor');
+    ).map(r => r.item as Medicine).filter(m => m.type === filters.type);
   } else {
-    result = pool.filter(m => m.type === 'donor');
+    result = pool.filter(m => m.type === filters.type);
   }
 
   // 2 — Wilaya
@@ -263,11 +265,6 @@ export const buildAssociationsQuery = (
     result = result.filter(c => c.isVerified);
   }
 
-  // 5 — Charity type
-  if (filters.charityType !== 'all') {
-    result = result.filter(c => c.type === filters.charityType);
-  }
-
   // 6 — Sort
   if (filters.sortBy === 'recent') {
     result = result.sort((a, b) =>
@@ -304,6 +301,18 @@ export const MEDICINES_META: CategoryMeta = {
   accentColor: 'text-primary',
   bgGradient: 'from-primary/10 to-primary/5',
   iconBg: 'bg-primary/15',
+};
+
+export const NEEDS_META: CategoryMeta = {
+  key: 'medicines', // Reuses medicines key for logic
+  icon: Pill,
+  titleAr: 'الاحتياجات',
+  titleFr: 'Besoins',
+  subtitleAr: 'أدوية يبحث عنها مرضى أو جمعيات',
+  subtitleFr: 'Médicaments recherchés',
+  accentColor: 'text-amber-600',
+  bgGradient: 'from-amber-500/10 to-amber-500/5',
+  iconBg: 'bg-amber-500/15',
 };
 
 export const PHARMACIES_META: CategoryMeta = {

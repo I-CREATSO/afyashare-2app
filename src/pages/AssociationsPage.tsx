@@ -91,18 +91,6 @@ const AssociationsInner = () => {
         onPress={() => setFilters(p => ({ ...p, activeCampaigns: !p.activeCampaigns }))}
         onRemove={() => setFilters(p => ({ ...p, activeCampaigns: false }))}
       />
-      <QuickChip
-        icon={Tag}
-        label={
-          filters.charityType === 'zakat' ? 'Zakat'
-          : filters.charityType === 'ngo' ? 'ONG'
-          : filters.charityType === 'charity' ? (ar ? 'خيرية' : 'Caritative')
-          : (ar ? 'النوع' : 'Type')
-        }
-        active={filters.charityType !== 'all'}
-        onPress={() => setShowFilters(true)}
-        onRemove={() => setFilters(p => ({ ...p, charityType: 'all' }))}
-      />
     </>
   );
 

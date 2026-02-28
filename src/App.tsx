@@ -14,8 +14,6 @@ import Splash from "./pages/Splash";
 import Disclaimer from "./pages/Disclaimer";
 import RoleSelection from "./pages/RoleSelection";
 import Home from "./pages/Home";
-import Results from "./pages/Results";
-import Charities from "./pages/Charities";
 import AddDonation from "./pages/AddDonation";
 import Settings from "./pages/Settings";
 import Privacy from "./pages/Privacy";
@@ -56,16 +54,7 @@ const App = () => (
                 <Route path="/disclaimer" element={<Disclaimer />} />
                 <Route path="/role" element={<RoleSelection />} />
                 <Route path="/home" element={<Home />} />
-                <Route path="/results" element={<Results />} />
                 <Route path="/medicine/:id" element={<MedicineDetailsPage />} />
-                <Route
-                  path="/charities"
-                  element={
-                    <ProtectedRoute>
-                      <Charities />
-                    </ProtectedRoute>
-                  }
-                />
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
                 <Route

@@ -66,7 +66,7 @@ const PharmacyDetail = () => {
   // Medicines loaded HERE — lazy, on detail page mount only
   const medicines = useMemo<Medicine[]>(() => {
     if (!pharmacy) return [];
-    return getMedicinesByPharmacyName(pharmacy.nameAr);
+    return getMedicinesByPharmacyName(pharmacy.nameAr).filter(m => m.type !== 'need');
   }, [pharmacy]);
 
   const [medicinesExpanded, setMedicinesExpanded] = useState(false);

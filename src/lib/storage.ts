@@ -9,7 +9,7 @@ export interface Medicine {
   dosage: string;
   wilaya: string;
   phone: string;
-  type: 'donor' | 'pharmacy';
+  type: 'donor' | 'pharmacy' | 'need';
   isVerified?: boolean;
   pharmacyName?: string;
   createdAt: string;

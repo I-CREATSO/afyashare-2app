@@ -242,7 +242,7 @@ const HeroSearch = ({ onSearch, autoFocus = false }: HeroSearchProps) => {
     if (onSearch) {
       onSearch(searchTerm);
     } else {
-      navigate(`/results?name=${encodeURIComponent(searchTerm)}`);
+      navigate(`/category/medicines?q=${encodeURIComponent(searchTerm)}`);
     }
   }, [onSearch, navigate]);
 

@@ -72,7 +72,7 @@ const AddNeed = () => {
             </div>
 
             <Button
-              onClick={() => navigate('/results')}
+              onClick={() => navigate('/category/medicines')}
               className="w-full btn-primary-gradient h-12"
             >
               <Search className="w-5 h-5 ml-2" />

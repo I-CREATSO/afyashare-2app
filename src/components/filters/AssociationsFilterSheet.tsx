@@ -173,12 +173,6 @@ const AssociationsFilterSheet = ({ isOpen, onClose, filters, onApply, resultCoun
                 </select>
               </Sec>
 
-              {/* Type */}
-              <Sec icon={Heart} title={ar ? 'نوع الجمعية' : 'Type'}>
-                <PillGroup options={typeOpts} value={local.charityType}
-                  onChange={v => set('charityType', v as AssociationsFilter['charityType'])} cols={4} />
-              </Sec>
-
               {/* Verified */}
               <Sec icon={ShieldCheck} title={ar ? 'التحقق' : 'Vérification'}>
                 <Toggle checked={local.verifiedOnly} onChange={v => set('verifiedOnly', v)}

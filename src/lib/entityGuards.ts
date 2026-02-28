@@ -109,6 +109,7 @@ export const ENTITY_ROUTES: Record<string, EntityTag> = {
   '/category/medicines': 'Medicine',
   '/category/pharmacies': 'Pharmacy',
   '/category/associations': 'Charity',
+  '/category/needs': 'Medicine',
 } as const;
 
 /**
