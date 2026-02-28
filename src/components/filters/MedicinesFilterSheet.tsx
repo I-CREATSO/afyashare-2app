@@ -203,11 +203,6 @@ const MedicinesFilterSheet = ({ isOpen, onClose, filters, onApply, resultCount }
                   onChange={v => set('condition', v as MedicinesFilter['condition'])} cols={3} />
               </Sec>
 
-              <Sec icon={Pill} title={ar ? 'الشكل الصيدلاني' : 'Forme'}>
-                <PillGroup options={formOpts} value={local.form}
-                  onChange={v => set('form', v as MedicinesFilter['form'])} cols={2} />
-              </Sec>
-
               <Sec icon={Calendar} title={ar ? 'تاريخ الانتهاء' : 'Expiration'}>
                 <PillGroup options={expiryOpts} value={local.expiry}
                   onChange={v => set('expiry', v as MedicinesFilter['expiry'])} cols={3} />

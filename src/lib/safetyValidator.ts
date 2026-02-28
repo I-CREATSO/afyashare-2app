@@ -32,7 +32,7 @@ const PSYCHOTROPIC_DRUGS = [
   'نورديازيبام', 'nordazepam',
 
   // Opioids
-  'ترامادول', 'tramadol',
+  'ترامادول', 'tramadol', 'topalgic', 'contramal',
   'كودايين', 'codeine', 'كودين',
   'مورفين', 'morphine',
   'فنتانيل', 'fentanyl',
@@ -51,8 +51,8 @@ const PSYCHOTROPIC_DRUGS = [
   'أديرال', 'adderall',
 
   // Anticonvulsants (some controlled)
-  'ليريكا', 'lyrica', 'pregabalin', 'بريجابالين',
-  'غابابنتين', 'gabapentin',
+  'ليريكا', 'lyrica', 'pregabalin', 'بريجابالين', 'prabalin', 'pregalin',
+  'غابابنتين', 'gabapentin', 'neurontin',
 
   // Sedatives
   'زولبيديم', 'zolpidem', 'stilnox',
@@ -88,9 +88,13 @@ export const isMedicineExpired = (expiryMonth?: number, expiryYear?: number): bo
   if (!expiryMonth || !expiryYear) return false;
 
   const now = new Date();
-  const expiry = new Date(expiryYear, expiryMonth - 1);
+  const currentMonth = now.getMonth() + 1;
+  const currentYear = now.getFullYear();
 
-  return expiry < now;
+  if (expiryYear < currentYear) return true;
+  if (expiryYear === currentYear && expiryMonth < currentMonth) return true;
+
+  return false;
 };
 
 /**
@@ -124,7 +128,7 @@ export const validateMedicineDonation = (
   if (isPsychotropicDrug(medicineName)) {
     return {
       isAllowed: false,
-      reason: 'Psychotropic and controlled substances cannot be donated for legal and safety reasons.',
+      reason: 'Les substances psychotropes et contrôlées ne peuvent pas être données pour des raisons de sécurité et de légalité.',
       reasonAr: 'لأسباب قانونية وتتعلق بالسلامة، لا يمكن التبرع بالأدوية النفسية والمواد المراقبة.',
       severity: 'error',
       suggestions: [
@@ -142,7 +146,7 @@ export const validateMedicineDonation = (
   if (isMedicineExpired(expiryMonth, expiryYear)) {
     return {
       isAllowed: false,
-      reason: 'Expired medicines cannot be donated for safety reasons.',
+      reason: 'Les médicaments expirés ne peuvent pas être donnés pour des raisons de sécurité.',
       reasonAr: 'لأسباب تتعلق بالسلامة، لا يمكن التبرع بالأدوية منتهية الصلاحية.',
       severity: 'error',
       suggestions: [
@@ -159,17 +163,17 @@ export const validateMedicineDonation = (
   // Rule 3: Check if used medicine type is safe
   if (condition === 'used' && !isUsedMedicineSafe(medicineType)) {
     const unsafeTypeNames = {
-      syrup: { en: 'syrups', ar: 'الشراب' },
-      injection: { en: 'injections', ar: 'الحقن' },
-      cream: { en: 'creams', ar: 'المراهم' },
-      drops: { en: 'drops', ar: 'القطرات' }
+      syrup: { fr: 'sirops', ar: 'الشراب' },
+      injection: { fr: 'injections', ar: 'الحقن' },
+      cream: { fr: 'pommades', ar: 'المراهم' },
+      drops: { fr: 'gouttes', ar: 'القطرات' }
     };
 
     const typeName = unsafeTypeNames[medicineType as keyof typeof unsafeTypeNames];
 
     return {
       isAllowed: false,
-      reason: `For safety reasons, used ${typeName?.en || 'medicines of this type'} cannot be donated. Only used tablets, capsules, or sealed sachets in original packaging are accepted.`,
+      reason: `Pour des raisons de sécurité, les ${typeName?.fr || 'médicaments de ce type'} entamés ne peuvent pas être donnés. Seuls les comprimés, gélules ou sachets scellés sont acceptés.`,
       reasonAr: `لأسباب تتعلق بالسلامة، لا يمكن التبرع بـ${typeName?.ar || 'هذا النوع من الأدوية'} المستعملة. يُقبل فقط الأقراص أو الكبسولات أو الأكياس المختومة في عبواتها الأصلية.`,
       severity: 'error',
       suggestions: [
@@ -187,7 +191,7 @@ export const validateMedicineDonation = (
   if (isMedicineExpiringSoon(expiryMonth, expiryYear)) {
     return {
       isAllowed: true,
-      reason: 'This medicine expires within 3 months. Please mention this clearly when donating.',
+      reason: 'Ce médicament expire dans moins de 3 mois. Veuillez le préciser clairement.',
       reasonAr: 'هذا الدواء سينتهي خلال 3 أشهر. يرجى ذكر ذلك بوضوح عند التبرع.',
       severity: 'warning',
       suggestions: [
@@ -205,7 +209,7 @@ export const validateMedicineDonation = (
   if (condition === 'used') {
     return {
       isAllowed: true,
-      reason: 'Please ensure the medicine is in its original, unopened packaging.',
+      reason: 'Veuillez vous assurer que le médicament est dans son emballage d\'origine.',
       reasonAr: 'يرجى التأكد من أن الدواء في عبوته الأصلية ولم يُفتح.',
       severity: 'info',
       suggestions: [
@@ -222,7 +226,7 @@ export const validateMedicineDonation = (
   // All checks passed
   return {
     isAllowed: true,
-    reason: 'Medicine is safe to donate.',
+    reason: 'Le médicament est sûr pour le don.',
     reasonAr: 'الدواء آمن للتبرع.',
     severity: 'info'
   };

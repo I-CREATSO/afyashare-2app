@@ -199,6 +199,17 @@ export const AR_MEDICINE_SYNONYMS: Record<string, string[]> = {
   // Vitamins
   'فيتامين د': ['vitamine d', 'cholecalciferol'],
   'فيتامين': ['vitamine'],
+  'أسبجيك': ['aspegic', 'aspirine'],
+  'أوجمنتين': ['augmentin', 'amoxicilline'],
+  'بيديكورت': ['pedicort', 'prednisolone'],
+  'سيلستین': ['celestene', 'betamethasone'],
+  'فلودريكس': ['fludrex', 'paracetamol'],
+  'كلوفان': ['clofene', 'diclofenac'],
+  'بروفين': ['brufen', 'ibuprofene'],
+  'فولارين': ['voltarene', 'diclofenac'],
+  'سباسموفان': ['spasmofon', 'phloroglucinol'],
+  'ميتيوسباسميل': ['meteospasmyl'],
+  'دوكلاكس': ['ducolax', 'bisacodyl'],
   // Respiratory
   'فنتولين': ['ventoline', 'salbutamol'],
   'موكوميست': ['mucomyst', 'acetylcysteine'],

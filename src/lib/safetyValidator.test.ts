@@ -153,7 +153,7 @@ describe('safetyValidator - Complete Validation', () => {
 
       expect(result.isAllowed).toBe(false);
       expect(result.severity).toBe('error');
-      expect(result.reason).toContain('Psychotropic');
+      expect(result.reason).toContain('psychotropes');
       expect(result.reasonAr).toContain('النفسية');
     });
 
@@ -162,7 +162,7 @@ describe('safetyValidator - Complete Validation', () => {
 
       expect(result.isAllowed).toBe(false);
       expect(result.severity).toBe('error');
-      expect(result.reason).toContain('Expired');
+      expect(result.reason).toContain('expirés');
       expect(result.reasonAr).toContain('منتهية الصلاحية');
     });
 
@@ -172,7 +172,7 @@ describe('safetyValidator - Complete Validation', () => {
 
       expect(result.isAllowed).toBe(false);
       expect(result.severity).toBe('error');
-      expect(result.reason).toContain('syrup');
+      expect(result.reason).toContain('sirops');
       expect(result.suggestions).toBeDefined();
       expect(result.suggestions!.length).toBeGreaterThan(0);
     });
@@ -183,7 +183,7 @@ describe('safetyValidator - Complete Validation', () => {
 
       expect(result.isAllowed).toBe(false);
       expect(result.severity).toBe('error');
-      expect(result.reason).toContain('injection');
+      expect(result.reason).toContain('injections');
     });
 
     it('should block used creams', () => {
@@ -192,7 +192,7 @@ describe('safetyValidator - Complete Validation', () => {
 
       expect(result.isAllowed).toBe(false);
       expect(result.severity).toBe('error');
-      expect(result.reason).toContain('cream');
+      expect(result.reason).toContain('pommades');
     });
 
     it('should block used drops', () => {
@@ -201,7 +201,7 @@ describe('safetyValidator - Complete Validation', () => {
 
       expect(result.isAllowed).toBe(false);
       expect(result.severity).toBe('error');
-      expect(result.reason).toContain('drops');
+      expect(result.reason).toContain('gouttes');
     });
 
     it('should allow used tablets with info message', () => {
@@ -210,7 +210,7 @@ describe('safetyValidator - Complete Validation', () => {
 
       expect(result.isAllowed).toBe(true);
       expect(result.severity).toBe('info');
-      expect(result.reason).toContain('original');
+      expect(result.reason).toContain('emballage');
       expect(result.suggestions).toBeDefined();
     });
 
@@ -245,7 +245,7 @@ describe('safetyValidator - Complete Validation', () => {
 
       expect(result.isAllowed).toBe(true);
       expect(result.severity).toBe('warning');
-      expect(result.reason).toContain('3 months');
+      expect(result.reason).toContain('3 mois');
     });
 
     it('should allow new medicines with valid expiry', () => {
@@ -263,7 +263,7 @@ describe('safetyValidator - Complete Validation', () => {
       const message = getValidationMessage(validation, 'fr');
 
       expect(message).toBe(validation.reason);
-      expect(message).toContain('psychotrope');
+      expect(message).toContain('psychotropes');
     });
 
     it('should return Arabic message for Arabic language', () => {
@@ -339,13 +339,13 @@ describe('safetyValidator - Edge Cases', () => {
     // Even if it's new and not expired, psychotropic should block
     const result = validateMedicineDonation('Rivotril', 'new', 'tablet', 12, 2030);
     expect(result.isAllowed).toBe(false);
-    expect(result.reason).toContain('Psychotropic');
+    expect(result.reason).toContain('psychotropes');
   });
 
   it('should prioritize expiry check over used medicine type', () => {
     // Even if it's a safe type (tablet), expired should block
     const result = validateMedicineDonation('Doliprane', 'used', 'tablet', 1, 2020);
     expect(result.isAllowed).toBe(false);
-    expect(result.reason).toContain('Expired');
+    expect(result.reason).toContain('expirés');
   });
 });

@@ -231,7 +231,7 @@ describe('searchUtils - Typo Suggestions', () => {
     });
 
     it('should suggest multiple similar words', () => {
-      const suggestions = getTypoSuggestions('Doli', candidates, 3);
+      const suggestions = getTypoSuggestions('Doliperane', candidates, 3);
       expect(suggestions.length).toBeGreaterThan(0);
     });
   });

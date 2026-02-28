@@ -79,7 +79,7 @@ const AssociationDetail = () => {
   // Requests loaded HERE — on detail page only, never on the list
   const requests = useMemo<Medicine[]>(() => {
     if (!charity) return [];
-    return getRequestsByCharityName(charity.nameAr);
+    return getRequestsByCharityName(charity.nameAr).filter(m => m.type === 'need');
   }, [charity]);
 
   const [requestsExpanded, setRequestsExpanded] = useState(false);
